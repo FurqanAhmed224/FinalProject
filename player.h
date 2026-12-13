@@ -8,7 +8,7 @@ class player {
 
 private: // private variables keep track of how many canon events the user preserved/disrupted
     int preservedEvents;
-    int disruptedEvents;
+    int disruptedEvents; 
 
 
 public: // increase the counter for preserved and disrupted canon events based on the user choices
