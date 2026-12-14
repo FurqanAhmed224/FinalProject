@@ -20,43 +20,66 @@
 
 using namespace std;
 
-int main(){
-    player timeLineOneStatistics;
-    vector <string> timeLineOneChoices = {"Stop po", "Let Po continue running"};
-    vector <string> timeLineOneConsequences = {"Po arrives late, preserving the canon event.", "Po arrives on time, disrupting the canon event."};
-    timeline timeLineOne("Kung Fu Panda One" , timeLineOneChoices,timeLineOneConsequences,0);
+void displayStatistics(player timeLineOneStatistics){    // Displays the player's current preserved and disrupted event counters.
+    cout << "Preserved Events: " << timeLineOneStatistics.getPreservedEvents() << endl;
+    cout << "Disrupted Events: " << timeLineOneStatistics.getDisruptedEvents() << endl;
+}
 
-    cout << timeLineOne.getInformationOfTimeline() << endl; // prints the current timeline(kung fu panda)
-    int userChoice;
+void displayTimeline(timeline timeLineOne){ // Displays information about the current timeline. Like the name(kung fu panda)
+    cout << timeLineOne.getInformationOfTimeline() << endl;
+}
 
-    for(int i =  0; i < timeLineOneChoices.size(); i++){ // this loops the choices vector, and prints out the choices
+void displayChoices(timeline timeLineOne){    // Loops through and displays the available choices.
+    for(int i =  0; i < timeLineOne.getTimeLineChoices().size(); i++){ // this loops the choices vector, and prints out the choices
         cout << i + 1 << ". " << timeLineOne.getTimeLineChoices()[i] << endl;
     }
+}
+
+int getUserChoice(timeline timeLineOne){   // Displays the selected consequence based on the choice the user had picked and updates the player's counters.
+
+     int userChoice;
+
     cout << "Pick your choice:" << endl;
     cin >> userChoice;
 
-    while(userChoice < 1 || userChoice > timeLineOneChoices.size()){
+    while(userChoice < 1 || userChoice > timeLineOne.getTimeLineChoices().size()){
         cout << "There is no choice with that number, Pick an actual choice:" << endl;
         cin >> userChoice;
+
     }
+    return userChoice;
+}
 
-    cout << "User selected number " << userChoice << endl; // this isnt really needed to say
-    cout << timeLineOne.getTimeLineChoices()[userChoice-1] << endl;
+void processChoice(timeline timeLineOne, player& timeLineOneStatistics, int userNum){    // Runs all the gameplay functions needed to complete a timeline. The ampersand allows to modify the original counters
+        cout << "User selected number " << userNum << endl; // this isnt really needed to say
+        cout << timeLineOne.getTimeLineChoices()[userNum-1] << endl;
 
-    cout << timeLineOne.getTimeLineConsequences()[userChoice-1] << endl;
+        cout << timeLineOne.getTimeLineConsequences()[userNum-1] << endl;
 
-    if(timeLineOne.getTimeLinePreservedChoice() == userChoice-1){
+        if(timeLineOne.getTimeLinePreservedChoice() == userNum-1){
         timeLineOneStatistics.preservedEventsCounter();
     }
     else{
         timeLineOneStatistics.disruptedEventsCounter();
     }
+}
 
-    cout << "Preserved Events: " << timeLineOneStatistics.getPreservedEvents() << endl;
-    cout << "Disrupted Events: " << timeLineOneStatistics.getDisruptedEvents() << endl;
+void playTimeLine(timeline timeLineOne, player& timeLineOneStatistics){
+    displayTimeline(timeLineOne); // prints the current timeline(kung fu panda)
+    displayChoices(timeLineOne);
+    int userChoices = getUserChoice(timeLineOne);
+    processChoice(timeLineOne, timeLineOneStatistics, userChoices);
+    displayStatistics(timeLineOneStatistics);
+}
+
+int main(){
+    player timeLineOneStatistics;
+    vector <string> timeLineOneChoices = {"Stop po", "Let Po continue running"};
+    vector <string> timeLineOneConsequences = {"Po arrives late, preserving the canon event.", "Po arrives on time, disrupting the canon event."};
+    timeline timeLineOne("Kung Fu Panda One" , timeLineOneChoices,timeLineOneConsequences,0);
 }
 
 
 
 
-//CITATION: IF FORGET: LINE 28
+//CITATION: IF FORGET: LINE 28,
