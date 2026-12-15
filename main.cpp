@@ -89,9 +89,108 @@ void repairDevice(){
     cout << "Correct that was the right number, the device seems to be working now, you can now continiue your journey" << endl;
 }
 
+void displayIntroduction(){
+    cout << "Its just another day, and the player is inside his room, laying down" << endl;
+    cout << "But suddendly, something feels wrong" << endl;
+    cout << "The player experiences disruptions in his room" << endl;
+    cout << "The player looks outside, to see what this rumbling feeling is" << endl;
+    cout << "The player sees nothing outside" << endl;
+    cout << "10 minutes later." << endl;
+    cout << "Even more disruptions are taking place in the player's room" << endl;
+    cout << "All the light go out inside the room" << endl;
+    cout << "A mysterious figure enters the player's room" << endl;
+    cout << "The player is in awe" << endl;
+    cout << "The mysterious figure places his hand on top of the player's shoulder, and says" << endl;
+    cout << "You are chosen... To save this" << endl;
+    cout << "This" << endl;
+    cout << "This" << endl;
+    cout << "multiverse..." << endl;
+    cout << "The player is confused" << endl;
+    cout << "The player asks, what do you mean, save the multiverse?" << endl;
+    cout << "The mysterious figure looks at the player, and leaves, without saying another word" << endl;
+    cout << "The room's lights are back on" << endl;
+    cout << "The player still in shock, looks over his bed" << endl;
+    cout << "It looks like some kind of device" << endl;
+    cout << "On the device, there is one button, a green button" << endl;
+    cout << "The player pushes he button and a giant portal opens, sucking the player inside" << endl;
+    cout << "The player now trapped inside the portal, thinking, where am I?"<< endl;
+    cout << "The mysterious figure comes back and says" << endl;
+    cout << "You must be the one to save all these timelines" << endl;
+    cout << "The mysterious figure points to all the timelines inflicted in danger" << endl;
+    cout << "The mysterous figure says, you must go to a certain time in these timelines" << endl;
+    cout << "And pick the correct choices, pick the wrong choices..." << endl;
+    cout << "Well lets just say we do not want that, Good Luck." << endl;
+    cout << "The mysterious figure leaves, and the player clicks the green button again." << endl;
+    cout << "And the player's journey officaly starts to save the multiverse and these timelines... "<< endl;
+
+}
+
+void displayEnding(player multiverseEnding){
+
+        cout << "The player, pressing the green button again, exhausted and tired" << endl;
+        cout << "Thinking another timeline awaits, but instead gets teleported back to the room" << endl;
+        cout << "The player confused, gets startled by the mysterious figure when he apears again" << endl;
+        cout << "The player says, is it over?, is it done, did I do it?" << endl;
+
+    if(multiverseEnding.getPreservedEvents() > multiverseEnding.getDisruptedEvents()){
+        cout << "The mysterious figure looking at him smiling says..." << endl;
+        cout << "Yes, Yes, you did it, all the timelines have been restored, due to your determination" << endl;
+        cout << "You have saved humanity, I commend you" << endl;
+        cout << "The player smiling, says thank you for counting on me" << endl;
+        cout << "The mysterious figure smiling, leaves the room" << endl;
+        cout << "All in All... " << "The player has saved the multiverse.. " << "Congratulations, you got the good ending" << endl;
+    }
+    else if(multiverseEnding.getPreservedEvents() == multiverseEnding.getDisruptedEvents()){
+        cout << "The mysterious figure, looks at the player, with a dissapointed face" << endl;
+        cout << "The player lets out a gulp, and says, I I I tried my hardest" << endl;
+        cout << "The mysterious figure expression changes to relaxed, and says I know you did" << endl;
+        cout << "The reason I'm not mad is because the multiverse is stable, so humanity is safe for now" << endl;
+        cout << "But... Its only stable for now, which means..." << endl;
+        cout << "A dark mysterious figure appears, and says, well hello there" << endl;
+        cout << "The myserious figure says, which means he is free for now" << endl;
+        cout << "The dark mysterious figure says, yes for now, but it will be permanent, I will cause even more disruptions"<< endl;
+        cout << "The mysterious figure says, yes you will and we will also be here to stop you" << endl;
+        cout << "The dark mysterious figure says, We'll just see about that" << endl;
+        cout << "Both mysterious figures leave the room, and the player can only be in a relaxed and nervous state..." << endl;
+        cout << "All in All... " << "The player has maintained the multiverse for now..." << "Congratulations, you got the neutral ending" << endl;
+    }
+    else{
+        cout << "The mysterious figure looking at the player... just looking" << endl;
+        cout << "Finally after 5 minutes of silence, the mysterious figure says:" << endl;
+        cout << "Didnt I tell you" << endl;
+        cout << "What would happen " << endl;
+        cout << "If you made the wrong choices" << endl;
+        cout << "The player looking at the mysterious figure ignorantly says, No not really you just said we wouldnt want that" << endl;
+        cout << "The mysterious figure looking at the player dissapointed, says, Did you think I was joking?" << endl;
+        cout << "After another 5 minutes of silence, a trembling appears, similar to when it first happend" << endl;
+        cout << "The player says, wha, what going on?" << endl;
+        cout << "The mysterious figure says, because of your choices, the rest of humanity will suffer because of it" << endl;
+        cout << "The player in shock and in a scared tone... Wha, wha, wha, what will will you do?" << endl;
+        cout << "The mysterious figure says, Its not me who will do it..., the mysterious figure gets sucked up by a portal" << endl;
+        cout << "The player in a scared state, dosent know what will happen to him" << endl;
+        cout << "Someone appears behind the player, and says:" << endl;
+        cout << "Rethinking, the choices you made..." << endl;
+        cout << "The player confused and sacred looks behind him, says, who are you?" << endl;
+        cout << "The dark mysterious figure says, You shouldeve payed more attention to the instructions you were given" << endl;
+        cout << "What a sad choice, picking you for this mission" << endl;
+        cout << "But I have to say, because of you, I get to come back, so I am thankful for you" << endl;
+        cout << "The player shocked, says, because of me?"<< endl;
+        cout << "Yes, because of you, I was the reason those timelines werent going the way they were" << endl;
+        cout << "I was trapped for over a thousand years, this is the only disruptions I could cause, but finally someone, picked those wrong choice" << endl;
+        cout << "And that was you, so again I am thankful, but..." << endl;
+        cout << "I wont be repaying the favor, as the other guy said, humanity lied on your hands, So..." << endl;
+        cout << "GOOODBYE NOW...." << endl;
+        cout << "All in all: you were given the bad ending... Congratulations... I guess" << endl;
+
+    }
+
+    displayStatistics(multiverseEnding); // final "scorecard"
+}
+
 int main(){
     srand(time(0));
-    player timeLineOneStatistics;
+    displayIntroduction();
+    player* timeLineOneStatistics = new player(); // allocating 
     vector <string> timeLineOneChoices = {"Stop po", "Let Po continue running"};
     vector <string> timeLineOneConsequences = {"Po arrives late, preserving the canon event.", "Po arrives on time, disrupting the canon event."};
     timeline timeLineOne("Kung Fu Panda One" , timeLineOneChoices,timeLineOneConsequences,0);
@@ -105,8 +204,11 @@ int main(){
     repairDevice();
     
     for(int i = 0; i < allTimeLines.size(); i++){
-        playTimeLine(allTimeLines[i],timeLineOneStatistics);
+        playTimeLine(allTimeLines[i],*timeLineOneStatistics); // dereferencing
     }
+    displayEnding(*timeLineOneStatistics);
+
+    delete timeLineOneStatistics; // release the allocated memory
 }
 
 
