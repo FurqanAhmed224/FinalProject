@@ -191,20 +191,104 @@ int main(){
     srand(time(0));
     displayIntroduction();
     player* timeLineOneStatistics = new player(); // allocating 
-    vector <string> timeLineOneChoices = {"Stop po", "Let Po continue running"};
+
+    vector <string> timeLineOneChoices = {"Stop Po", "Let Po continue running"};
     vector <string> timeLineOneConsequences = {"Po arrives late, preserving the canon event.", "Po arrives on time, disrupting the canon event."};
-    timeline timeLineOne("Kung Fu Panda One" , timeLineOneChoices,timeLineOneConsequences,0);
+    timeline timeLineOne("Current TimeLine: Kung Fu Panda: You arrive outside the Jade Palace. You notice Po running toward the arena on time, where the Dragon Warrior will be chosen. Your device begins vibrating. What do you do?", timeLineOneChoices,timeLineOneConsequences,0);
+
+    vector <string> kungFuPandaTwoChoices = {"Encourage Po to give up.", "Encourage Po to look closer at the scroll."};
+    vector <string> kungFuPandaTwoConsequences = {"Po loses confidence and gives up, disrupting the canon event.", "Po realizes there is no secret ingredient, preserving the canon event."};
+    timeline kungFuPandaTwo("Current TimeLine: Kung Fu Panda: The device forwards you in time in this current timeline: You see Po looking at the Dragon Scroll, confused as to why there is nothing written on it. He begins questioning whether he really is the Dragon Warrior. Your device begins vibrating. What do you do?", kungFuPandaTwoChoices,kungFuPandaTwoConsequences,1);
+
 
     vector <string> timeLineTwoChoices = {"Convince Ben to take the watch.", "Let Ben walk away from the watch."};
-    vector <string> timeLineTwoConsequences = {"Ben takes the watch, preserving the canon event." , "Ben does not take the watch and walks away, disrupting the canon event."};
-    timeline timeLineTwo("Ben 10" , timeLineTwoChoices,timeLineTwoConsequences,0);
+    vector <string> timeLineTwoConsequences = {"Ben takes the watch, preserving the canon event.", "Ben does not take the watch and walks away, disrupting the canon event."};
+    timeline timeLineTwo("Current TimeLine: Ben 10: You are outside in a dark forest. You see Ben standing near a mysterious object that fell from the sky. He looks curious but also frightened. Your device begins vibrating. What do you do?", timeLineTwoChoices,timeLineTwoConsequences,0);
+
+    vector <string> benTenTwoChoices = {"Encourage Ben to fight Vilgax.", "Convince Ben to surrender the Omnitrix."};
+    vector <string> benTenTwoConsequences = {"Ben fights back and keeps the Omnitrix, preserving the canon event.", "Vilgax takes the Omnitrix from Ben, disrupting the canon event."};
+    timeline benTenTwo("Current TimeLine: Ben 10: The device forwards you in time in this current timeline: You see Ben standing before Vilgax, who demands that Ben hands over the Omnitrix. Ben must decide whether to fight or surrender. Your device begins vibrating. What do you do?", benTenTwoChoices,benTenTwoConsequences,0);
 
 
-    vector <timeline> allTimeLines = {timeLineOne, timeLineTwo};
-    repairDevice();
+    vector <string> timeLineThreeChoices = {"Encourage Peter to stop him.", "Allow the robber to escape."};
+    vector <string> timeLineThreeConsequences = {"Peter stops the robber, disrupting the canon event.", "Peter does not stop the robber, preserving the canon event."};
+    timeline timeLineThree("Current TimeLine: Spider-Man: You arrive at a wrestling arena. A robber runs past Peter Parker while a security guard calls for help. Peter has an opportunity to stop him. Your device begins vibrating. What do you do?", timeLineThreeChoices,timeLineThreeConsequences,1);
+
+    vector <string> spiderManTwoChoices = {"Encourage Peter to continue his normal life.", "Remind Peter of his responsibilities."};
+    vector <string> spiderManTwoConsequences = {"Peter permanently abandons his responsibilities as Spider-Man, disrupting the canon event.", "Peter eventually returns to being Spider-Man, preserving the canon event."};
+    timeline spiderManTwo("Current TimeLine: Spider-Man: The device forwards you in time in this current timeline: Peter is struggling to balance his normal life with his responsibilities as Spider-Man. He wonders whether being a superhero is worth everything he has lost. Your device begins vibrating. What do you do?", spiderManTwoChoices,spiderManTwoConsequences,1);
+
+
+    vector <string> timeLineFourChoices = {"Encourage him to accept Buddy.", "Encourage him to refuse."};
+    vector <string> timeLineFourConsequences = {"Mr. Incredible accepts Buddy as his sidekick, disrupting the canon event.", "Mr. Incredible refuses Buddy as his sidekick, preserving the canon event."};
+    timeline timeLineFour("Current TimeLine: The Incredibles: You see a young boy named Buddy asking Mr. Incredible if he can become his sidekick. Buddy seems determined to prove himself. Your device begins vibrating. What do you do?", timeLineFourChoices,timeLineFourConsequences,1);
+
+    vector <string> incrediblesTwoChoices = {"Encourage Mr. Incredible to work with his family.", "Convince Mr. Incredible to fight alone."};
+    vector <string> incrediblesTwoConsequences = {"The Incredible family works together to defeat the Omnidroid, preserving the canon event.", "Mr. Incredible fights alone and fails to defeat the Omnidroid, disrupting the canon event."};
+    timeline incrediblesTwo("Current TimeLine: The Incredibles: The device forwards you in time in this current timeline: A giant robot is attacking the city. Mr. Incredible is worried about putting his family in danger and must decide how to confront the robot. Your device begins vibrating. What do you do?", incrediblesTwoChoices,incrediblesTwoConsequences,0);
+
+
+    vector <string> timeLineFiveChoices = {"Remind him about the injured King.", "Convince him to win."};
+    vector <string> timeLineFiveConsequences = {"Lightning McQueen helps the King finish the race, preserving the canon event.", "Lightning McQueen finishes first without helping the King, disrupting the canon event."};
+    timeline timeLineFive("Current TimeLine: Cars: You arrive during the final race. Lightning McQueen is approaching the finish line while the King has suffered a terrible crash. Your device begins vibrating. What do you do?", timeLineFiveChoices,timeLineFiveConsequences,0);
+
+    vector <string> carsTwoChoices = {"Help Lightning escape Radiator Springs.", "Convince Lightning to finish repairing the road."};
+    vector <string> carsTwoConsequences = {"Lightning leaves without completing the road or bonding with the residents, disrupting the canon event.", "Lightning finishes repairing the road and grows closer to the residents, preserving the canon event."};
+    timeline carsTwo("Current TimeLine: Cars: The device takes you backward in time in this current timeline: You arrive in Radiator Springs, where Lightning McQueen is frustrated about having to repair the road. He wants to leave town and prepare for his upcoming race. Your device begins vibrating. What do you do?", carsTwoChoices,carsTwoConsequences,1);
+
+
+    vector <string> timeLineSixChoices = {"Let her walk away.", "Encourage her to investigate."};
+    vector <string> timeLineSixConsequences = {"Katara and Sokka leave the iceberg untouched, disrupting the canon event.", "Katara and Sokka investigate the iceberg, preserving the canon event."};
+    timeline timeLineSix("Current TimeLine: Avatar: The Last Airbender: You arrive in a freezing environment where Katara and Sokka have discovered a mysterious iceberg. Something appears to be trapped inside it. Your device begins vibrating. What do you do?", timeLineSixChoices,timeLineSixConsequences,1);
+
+    vector <string> avatarTwoChoices = {"Encourage Aang to surrender.", "Encourage Aang to escape from the village."};
+    vector <string> avatarTwoConsequences = {"Aang surrenders to Zuko to protect the village, preserving the canon event.", "Aang leaves the village in danger, disrupting the canon event."};
+    timeline avatarTwo("Current TimeLine: Avatar: The Last Airbender: The device forwards you in time in this current timeline: Zuko arrives at the Southern Water Tribe searching for the Avatar. Aang must decide whether to surrender himself or escape while he still has the chance. Your device begins vibrating. What do you do?", avatarTwoChoices,avatarTwoConsequences,0);
+
+
+    vector <string> timeLineSevenChoices = {"Let him throw Remy away.", "Convince him to spare Remy."};
+    vector <string> timeLineSevenConsequences = {"Linguini throws Remy away, disrupting the canon event.", "Linguini spares Remy, preserving the canon event."};
+    timeline timeLineSeven("Current TimeLine: Ratatouille: You see Linguini near a river holding a jar containing a rat. He seems conflicted about what to do with it. Your device begins vibrating. What do you do?", timeLineSevenChoices,timeLineSevenConsequences,1);
+
+    vector <string> ratatouilleTwoChoices = {"Recommend preparing ratatouille.", "Recommend preparing a more expensive and complicated dish."};
+    vector <string> ratatouilleTwoConsequences = {"Remy prepares ratatouille, reminding Anton Ego of his childhood, preserving the canon event.", "Remy prepares a different dish that fails to have the same impact on Anton Ego, disrupting the canon event."};
+    timeline ratatouilleTwo("Current TimeLine: Ratatouille: The device forwards you in time in this current timeline: The famous food critic Anton Ego has arrived at the restaurant. Remy must decide what dish to prepare for one of the most important customers of his life. Your device begins vibrating. What do you do?", ratatouilleTwoChoices,ratatouilleTwoConsequences,0);
+
+
+    vector <string> timeLineEightChoices = {"Encourage him to leave.", "Convince him to free Toothless."};
+    vector <string> timeLineEightConsequences = {"Hiccup leaves Toothless trapped, disrupting the canon event.", "Hiccup frees Toothless, preserving the canon event."};
+    timeline timeLineEight("Current TimeLine: How to Train Your Dragon: You arrive in a forest where Hiccup has discovered a trapped Night Fury. He approaches the dragon while holding a knife, unsure of what to do. Your device begins vibrating. What do you do?", timeLineEightChoices,timeLineEightConsequences,1);
+
+    vector <string> dragonTwoChoices = {"Encourage Hiccup to kill the dragon.", "Encourage Hiccup to put down his weapon."};
+    vector <string> dragonTwoConsequences = {"Hiccup kills the dragon and continues the conflict between Vikings and dragons, disrupting the canon event.", "Hiccup refuses to kill the dragon and attempts to demonstrate that dragons can be peaceful, preserving the canon event."};
+    timeline dragonTwo("Current TimeLine: How to Train Your Dragon: The device forwards you in time in this current timeline: You arrive at the dragon training arena. Hiccup stands before a dragon while the crowd watches, expecting him to prove himself as a Viking. Your device begins vibrating. What do you do?", dragonTwoChoices,dragonTwoConsequences,1);
+
+
+    vector <string> timeLineNineChoices = {"Encourage him to take the red pill.", "Recommend the blue pill."};
+    vector <string> timeLineNineConsequences = {"Neo takes the red pill, preserving the canon event.", "Neo takes the blue pill, disrupting the canon event."};
+    timeline timeLineNine("Current TimeLine: The Matrix: You see Neo sitting across from Morpheus, who offers him two pills. Neo must decide between discovering the truth and returning to his normal life. Your device begins vibrating. What do you do?", timeLineNineChoices,timeLineNineConsequences,0);
+
+    vector <string> matrixTwoChoices = {"Convince Neo to abandon Morpheus.", "Encourage Neo to attempt a rescue."};
+    vector <string> matrixTwoConsequences = {"Neo abandons Morpheus, disrupting the canon event.", "Neo attempts to rescue Morpheus alongside Trinity, preserving the canon event."};
+    timeline matrixTwo("Current TimeLine: The Matrix: The device forwards you in time in this current timeline: Morpheus has been captured by the Agents. Neo knows that attempting to rescue him could cost him his own life. Your device begins vibrating. What do you do?", matrixTwoChoices,matrixTwoConsequences,1);
+
+
+    vector <string> timeLineTenChoices = {"Walk away.", "Help Donkey escape toward Shrek."};
+    vector <string> timeLineTenConsequences = {"Donkey gets captured by the guards, disrupting the canon event.", "Donkey escapes the guards and encounters Shrek, preserving the canon event."};
+    timeline timeLineTen("Current TimeLine: Shrek: You arrive in a forest where a talking donkey is being pursued by guards. In the distance, you notice an ogre walking alone. Your device begins vibrating. What do you do?", timeLineTenChoices,timeLineTenConsequences,1);
+
+    vector <string> shrekTwoChoices = {"Convince Shrek to interrupt the wedding.", "Encourage Shrek to return to his swamp."};
+    vector <string> shrekTwoConsequences = {"Shrek interrupts the wedding and reveals his feelings for Fiona, preserving the canon event.", "Shrek returns to his swamp and allows Fiona to marry Farquaad, disrupting the canon event."};
+    timeline shrekTwo("Current TimeLine: Shrek: The device forwards you in time in this current timeline: Fiona is about to marry Lord Farquaad. Shrek is struggling with his feelings and wonders whether he should interfere with the wedding or return to his peaceful life. Your device begins vibrating. What do you do?", shrekTwoChoices,shrekTwoConsequences,0);
+
+
+    vector <timeline> allTimeLines = {timeLineOne, kungFuPandaTwo, timeLineTwo, benTenTwo, timeLineThree, spiderManTwo, timeLineFour, incrediblesTwo, carsTwo, timeLineFive, timeLineSix, avatarTwo, timeLineSeven, ratatouilleTwo, timeLineEight, dragonTwo, timeLineNine, matrixTwo, timeLineTen, shrekTwo};
     
     for(int i = 0; i < allTimeLines.size(); i++){
         playTimeLine(allTimeLines[i],*timeLineOneStatistics); // dereferencing
+        if(i == 9){ // at the 10th timeline, it breaks
+            repairDevice();
+        }
     }
     displayEnding(*timeLineOneStatistics);
 
