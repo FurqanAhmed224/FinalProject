@@ -17,6 +17,8 @@
 #include "timeline.h"
 #include "player.h"
 #include <vector>
+#include <cstdlib>
+#include <ctime>
 
 using namespace std;
 
@@ -35,7 +37,7 @@ void displayChoices(timeline timeLineOne){    // Loops through and displays the 
     }
 }
 
-int getUserChoice(timeline timeLineOne){   // Displays the selected consequence based on the choice the user had picked and updates the player's counters.
+int getUserChoice(timeline timeLineOne){   
 
      int userChoice;
 
@@ -72,11 +74,39 @@ void playTimeLine(timeline timeLineOne, player& timeLineOneStatistics){
     displayStatistics(timeLineOneStatistics);
 }
 
+void repairDevice(){
+    cout << "Looks like the timeline device is broken" << endl;
+    cout << "You turn the device over" << endl;
+    cout << "Looks like you need to put in a number from 1-5, to get it working" << endl;
+    int guessNumber;
+    int randNum  = (rand() % 5) + 1;
+    cout << "Guess the number to fix the device:"<< endl;
+    cin >> guessNumber;
+    while(randNum != guessNumber){
+        cout << "Wrong guess, keep trying" << endl;
+        cin >> guessNumber;
+    }
+    cout << "Correct that was the right number, the device seems to be working now, you can now continiue your journey" << endl;
+}
+
 int main(){
+    srand(time(0));
     player timeLineOneStatistics;
     vector <string> timeLineOneChoices = {"Stop po", "Let Po continue running"};
     vector <string> timeLineOneConsequences = {"Po arrives late, preserving the canon event.", "Po arrives on time, disrupting the canon event."};
     timeline timeLineOne("Kung Fu Panda One" , timeLineOneChoices,timeLineOneConsequences,0);
+
+    vector <string> timeLineTwoChoices = {"Convince Ben to take the watch.", "Let Ben walk away from the watch."};
+    vector <string> timeLineTwoConsequences = {"Ben takes the watch, preserving the canon event." , "Ben does not take the watch and walks away, disrupting the canon event."};
+    timeline timeLineTwo("Ben 10" , timeLineTwoChoices,timeLineTwoConsequences,0);
+
+
+    vector <timeline> allTimeLines = {timeLineOne, timeLineTwo};
+    repairDevice();
+    
+    for(int i = 0; i < allTimeLines.size(); i++){
+        playTimeLine(allTimeLines[i],timeLineOneStatistics);
+    }
 }
 
 
